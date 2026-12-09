@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152f">
+  <meta name="description" content="Demo Recharge — حمّل التطبيق لأجهزة Android.">
+  <title>Demo Recharge — Download</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#07152f; --blue:#247bff; --cyan:#20d9e8; --green:#35d07f;
+      --ink:#fff; --muted:#b6c5dc; --line:rgba(255,255,255,.15);
+    }
+    * { box-sizing:border-box }
+    html,body { min-height:100%; margin:0 }
+    body {
+      min-height:100vh; display:grid; place-items:center; padding:28px 18px;
+      color:var(--ink); font-family:"Tajawal",sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%,rgba(36,123,255,.27),transparent 30rem),
+        radial-gradient(circle at 88% 85%,rgba(32,217,232,.15),transparent 27rem),
+        linear-gradient(145deg,#050e21 0%,#07152f 55%,#0b2a50 100%);
+      overflow-x:hidden;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.15;
+      background-image:radial-gradient(rgba(255,255,255,.45) .7px,transparent .7px);
+      background-size:23px 23px;
+    }
+    .page { width:min(100%,520px); position:relative; z-index:1 }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:17px; padding:0 4px }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.4px; font-size:1.05rem }
+    .brand img { width:35px; height:35px; border-radius:11px }
+    .lang {
+      color:#eaf3ff; background:rgba(255,255,255,.07); border:1px solid var(--line);
+      border-radius:99px; padding:8px 14px; font:700 .88rem "Tajawal",sans-serif; cursor:pointer;
+    }
+    .card {
+      text-align:center; padding:clamp(28px,7vw,48px) clamp(20px,6vw,42px);
+      border:1px solid var(--line); border-radius:30px;
+      background:linear-gradient(150deg,rgba(255,255,255,.105),rgba(255,255,255,.045));
+      box-shadow:0 28px 90px rgba(0,0,0,.34);
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    }
+    .app-icon {
+      width:clamp(112px,29vw,150px); aspect-ratio:1; object-fit:cover;
+      border-radius:29px; box-shadow:0 18px 45px rgba(0,0,0,.35);
+      margin:0 auto 21px; display:block;
+    }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; padding:6px 13px;
+      border:1px solid rgba(53,208,127,.27); border-radius:99px;
+      background:rgba(53,208,127,.09); color:#9af0c1; font-size:.86rem; font-weight:700;
+    }
+    .eyebrow::before { content:""; width:7px; height:7px; background:var(--green); border-radius:50%; box-shadow:0 0 12px var(--green) }
+    h1 { margin:14px 0 7px; font-size:clamp(2rem,8vw,2.8rem); line-height:1.15; font-weight:900; letter-spacing:.2px }
+    .subtitle { margin:0 auto; max-width:360px; color:var(--muted); font-size:1.08rem; line-height:1.8 }
+    .download {
+      display:flex; align-items:center; justify-content:center; gap:12px;
+      width:100%; min-height:62px; margin:29px 0 13px; padding:14px 20px;
+      border-radius:17px; color:#06152e; text-decoration:none; font-size:1.15rem; font-weight:900;
+      background:linear-gradient(110deg,#35d07f,#20d9e8);
+      box-shadow:0 8px 0 #168d79,0 17px 35px rgba(32,217,232,.16);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .download:hover { transform:translateY(-3px); box-shadow:0 11px 0 #168d79,0 22px 42px rgba(32,217,232,.23) }
+    .download:active { transform:translateY(3px); box-shadow:0 3px 0 #168d79 }
+    .download svg { width:23px; height:23px; flex:none }
+    .meta { color:#91a7c3; font-size:.9rem; margin:14px 0 0 }
+    .divider { height:1px; background:var(--line); margin:25px 0 19px }
+    .bottom { display:flex; align-items:center; justify-content:center; gap:9px; color:#c5d4e7; font-size:.94rem }
+    .bottom svg { width:17px; height:17px; color:var(--cyan) }
+    footer { text-align:center; color:#8298b5; font-size:.82rem; margin-top:19px }
+    :focus-visible { outline:3px solid var(--cyan); outline-offset:4px }
+    @media(max-width:380px) {
+      .card { border-radius:24px; padding:26px 18px }
+      .download { font-size:1.05rem }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { transition:none!important; scroll-behavior:auto!important }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div class="brand"><img src="icon.png" alt=""><span>DEMO RECHARGE</span></div>
+      <button class="lang" id="lang" type="button">EN</button>
+    </header>
+
+    <section class="card">
+      <img class="app-icon" src="icon.png" alt="Demo Recharge app icon">
+      <div class="eyebrow" data-t="badge">الإصدار 1.0 متاح الآن</div>
+      <h1>Demo Recharge</h1>
+      <p class="subtitle" data-t="subtitle">اشحن اشتراكك في دقائق، بتجربة سهلة وسريعة.</p>
+
+      <a class="download" href="https://github.com/oopsmed8-ops/demo_recharge-app/releases/download/v1.0/app-release.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+        <span data-t="button">تحميل التطبيق الآن</span>
+      </a>
+      <p class="meta" data-t="meta">Android • APK مباشر • الإصدار 1.0</p>
+
+      <div class="divider"></div>
+      <div class="bottom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <span data-t="devices">متوفر لأجهزة Android</span>
+      </div>
+    </section>
+
+    <footer data-t="footer">© 2026 Demo Recharge</footer>
+  </main>
+
+  <script>
+    const copy = {
+      ar: {
+        badge:"الإصدار 1.0 متاح الآن",
+        subtitle:"اشحن اشتراكك في دقائق، بتجربة سهلة وسريعة.",
+        button:"تحميل التطبيق الآن",
+        meta:"Android • APK مباشر • الإصدار 1.0",
+        devices:"متوفر لأجهزة Android",
+        footer:"© 2026 Demo Recharge"
+      },
+      en: {
+        badge:"Version 1.0 is now available",
+        subtitle:"Recharge your subscription in minutes with a simple, smooth experience.",
+        button:"Download the app",
+        meta:"Android • Direct APK • Version 1.0",
+        devices:"Available for Android devices",
+        footer:"© 2026 Demo Recharge"
+      }
+    };
+    const button = document.getElementById("lang");
+    let language = "ar";
+    function setLanguage(next) {
+      language = next;
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-t]").forEach(el => {
+        el.textContent = copy[next][el.dataset.t];
+      });
+      button.textContent = next === "ar" ? "EN" : "عربي";
+      button.setAttribute("aria-label", next === "ar" ? "Switch to English" : "التبديل إلى العربية");
+      try { localStorage.setItem("demo-recharge-lang", next); } catch (_) {}
+    }
+    try { language = localStorage.getItem("demo-recharge-lang") || "ar"; } catch (_) {}
+    setLanguage(language);
+    button.addEventListener("click", () => setLanguage(language === "ar" ? "en" : "ar"));
+  </script>
+</body>
+</html>
